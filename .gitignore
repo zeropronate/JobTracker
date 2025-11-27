@@ -1,27 +1,92 @@
+# .gitignore for JobTrackerApp
+# Ignore virtual environments
 venv/
+env/
+.venv/
+ENV/
+
+# Python bytecode and caches
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+*.egg
+
+# Environment files
 .env
+.env.*
+.env.local
+
+# PyCharm and VSCode settings
+.idea/
+.vscode/
+
+# Test/coverage
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Generated XML files and IDE project files
+coverage.xml
+test-results/
+test-results/**/*.xml
+junit*.xml
+surefire-reports/
+target/surefire-reports/
+*.log.xml
+*.iml
+# If you want to ignore all XML files (be careful if you track XML configs), uncomment below:
+# *.xml
+
+# Mypy
+.mypy_cache/
+
+# Logs
+*.log
+npm-debug.log*
+Yarn-debug.log*
+yarn-error.log*
+
+# macOS
 .DS_Store
-# SQLAlchemy models for Job Tracker
-from sqlalchemy import Column, Integer, String, DateTime, Enum, Text
-from sqlalchemy.ext.declarative import declarative_base
-import enum
 
-Base = declarative_base()
+# Node (frontend)
+node_modules/
+frontend/node_modules/
+frontend/build/
 
-class JobStatusEnum(str, enum.Enum):
-    applied = "applied"
-    interviewing = "interviewing"
-    offered = "offered"
+# SQLite database files
+*.sqlite3
 
-class Job(Base):
-    __tablename__ = "jobs"
-    id = Column(Integer, primary_key=True, index=True)
-    title = Column(String, nullable=False)
-    company = Column(String, nullable=False)
-    status = Column(Enum(JobStatusEnum), nullable=False)
-    applied_date = Column(DateTime, nullable=False)
-    notes = Column(Text, nullable=True)
-    created_at = Column(DateTime, nullable=False)
-    updated_at = Column(DateTime, nullable=False)
+# Secrets and keys
+*.pem
+.secrets/
 
+# Compiled Python extensions
+*.so
+
+# Misc
+*.pyc
+*.pyo
+*.pyd
+
+# Keep package lock files tracked (remove from ignore if you want to ignore them)
+# package-lock.json
+# yarn.lock
+
+# Copilot / assistant files
+copilot.*
+.copilot*
+.copilot/
+**/copilot.*
+**/.copilot*
+.vscode/copilot.*
+.github/copilot.*
+# Copilot CLI and credential files
+copilot-*
+*.copilot
